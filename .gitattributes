@@ -1,0 +1,2 @@
+ai-hub/chest-service/artifacts/Trained_Model.h5 filter=lfs diff=lfs merge=lfs -text
+ai-hub/ml-service/artifacts/flight/Model.pkl filter=lfs diff=lfs merge=lfs -text

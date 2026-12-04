@@ -1,0 +1,69 @@
+:root {
+  --bg-base: #F6F7FB;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --border-subtle: rgba(15, 16, 32, 0.08);
+  --border-strong: rgba(15, 16, 32, 0.16);
+  --text-primary: #0F1020;
+  --text-secondary: #55556B;
+  --text-muted: #767690;
+
+  --brand-gradient: linear-gradient(135deg, #7C3AED 0%, #4F46E5 50%, #0891B2 100%);
+  --brand-solid: #6355F5;
+
+  --color-success: #059669;
+  --color-warning: #D97706;
+  --color-danger: #DC2626;
+
+  --accent-medical: #0D9488;
+  --accent-medical-tint: rgba(13, 148, 136, 0.12);
+  --accent-regression: #D97706;
+  --accent-regression-tint: rgba(217, 119, 6, 0.12);
+  --accent-genai: #7C3AED;
+  --accent-genai-tint: rgba(124, 58, 237, 0.12);
+  --accent-agentic: #0284C7;
+  --accent-agentic-tint: rgba(2, 132, 199, 0.12);
+
+  --shadow-soft: 0 1px 2px rgba(15, 16, 32, 0.04), 0 8px 24px rgba(15, 16, 32, 0.06);
+  --shadow-card: 0 2px 6px rgba(15, 16, 32, 0.04), 0 14px 32px rgba(15, 16, 32, 0.07);
+  --shadow-brand-glow: 0 8px 24px -4px rgba(99, 85, 245, 0.28);
+
+  --chart-grid: rgba(15, 16, 32, 0.07);
+  --chart-axis: #6B6B80;
+  --scrollbar-thumb: rgba(15, 16, 32, 0.16);
+}
+
+html.dark {
+  --bg-base: #0A0B10;
+  --bg-surface: #11131B;
+  --bg-elevated: #171A24;
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --text-primary: #F4F4F8;
+  --text-secondary: #A1A1B5;
+  --text-muted: #6B6B80;
+
+  --brand-gradient: linear-gradient(135deg, #8B5CF6 0%, #6366F1 50%, #22D3EE 100%);
+  --brand-solid: #7C6CF6;
+
+  --color-success: #34D399;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+
+  --accent-medical: #2DD4BF;
+  --accent-medical-tint: rgba(45, 212, 191, 0.15);
+  --accent-regression: #F59E0B;
+  --accent-regression-tint: rgba(245, 158, 11, 0.15);
+  --accent-genai: #A78BFA;
+  --accent-genai-tint: rgba(167, 139, 250, 0.15);
+  --accent-agentic: #38BDF8;
+  --accent-agentic-tint: rgba(56, 189, 248, 0.15);
+
+  --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.36);
+  --shadow-brand-glow: 0 8px 28px -4px rgba(124, 108, 246, 0.38);
+
+  --chart-grid: rgba(255, 255, 255, 0.05);
+  --chart-axis: #6B6B80;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.12);
+}
