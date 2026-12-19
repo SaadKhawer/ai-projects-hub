@@ -9,21 +9,21 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          'brand-gradient-bg text-white shadow-glow hover:brightness-110 border border-white/10',
+          'brand-gradient-bg text-white shadow-glow hover:brightness-105 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-4px_rgba(217,70,239,0.42)] border border-white/20',
         secondary:
-          'bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)]',
+          'bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-subtle)] shadow-soft hover:border-[var(--border-strong)] hover:bg-[var(--bg-elevated)] hover:-translate-y-0.5',
         outline:
-          'bg-transparent text-[var(--text-primary)] border border-[var(--border-strong)] hover:bg-[var(--bg-elevated)]',
+          'bg-[var(--bg-surface)]/70 text-[var(--text-primary)] border border-[var(--border-strong)] hover:bg-[var(--bg-surface)] hover:-translate-y-0.5',
         ghost:
           'bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]',
         danger:
           'bg-rose-500/10 text-[var(--color-danger)] border border-rose-500/25 hover:bg-rose-500/20',
       },
       size: {
-        sm: 'h-9 px-3 text-[13px] rounded-8',
-        md: 'h-11 px-4 text-[14px] rounded-12',
-        lg: 'h-12 px-5 text-[15px] rounded-12',
-        icon: 'h-9 w-9 rounded-8',
+        sm: 'h-9 px-3.5 text-[13px] rounded-12',
+        md: 'h-11 px-5 text-[14px] rounded-[16px]',
+        lg: 'h-12 px-6 text-[15px] rounded-[18px]',
+        icon: 'h-9 w-9 rounded-12',
       },
     },
     defaultVariants: {

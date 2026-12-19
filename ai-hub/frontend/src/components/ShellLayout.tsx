@@ -1,7 +1,7 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, RefreshCw, Search, Sparkles, WifiOff, X } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import type { ProjectSummary } from '../types/hub';
 import { CommandMenu } from './CommandMenu';
 import { Sidebar } from './Sidebar';
@@ -33,6 +33,12 @@ export function ShellLayout({
   });
   const [mobileOpen, setMobileOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const location = useLocation();
+
+  useEffect(() => {
+    scrollAreaRef.current?.scrollTo({ top: 0 });
+  }, [location.pathname, location.hash]);
 
   useEffect(() => {
     try {
@@ -43,7 +49,7 @@ export function ShellLayout({
   }, [collapsed]);
 
   return (
-    <div className="relative flex min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)]">
+    <div className="relative flex h-screen overflow-hidden text-[var(--text-primary)]">
       <div className="ambient-backdrop" aria-hidden="true" />
       <div className="noise-overlay" aria-hidden="true" />
 
@@ -54,8 +60,8 @@ export function ShellLayout({
         Skip to content
       </a>
 
-      {/* Desktop Hero Sidebar */}
-      <div className="sticky top-0 z-30 hidden h-screen shrink-0 lg:block">
+      {/* Desktop Fixed Sidebar */}
+      <div className="z-30 hidden h-full shrink-0 lg:block">
         <Sidebar
           projects={projects}
           collapsed={collapsed}
@@ -67,8 +73,8 @@ export function ShellLayout({
         />
       </div>
 
-      {/* Mobile Slim Top Bar + Slide-In Drawer */}
-      <div className="relative z-10 flex min-w-0 flex-1 flex-col">
+      {/* Scrollable Workspace Area (keeps sidebar fixed while models/pages scroll) */}
+      <div ref={scrollAreaRef} className="relative z-10 flex min-w-0 flex-1 flex-col overflow-y-auto overflow-x-hidden">
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 px-4 backdrop-blur-xl lg:hidden">
           <div className="flex items-center gap-3">
             <button
@@ -169,7 +175,7 @@ export function ShellLayout({
           </div>
         )}
 
-        <main id="main-content" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-8 lg:py-10">
+        <main id="main-content" className="mx-auto w-full max-w-[1320px] flex-1 px-4 py-8 sm:px-8 lg:py-10">
           {children}
         </main>
       </div>

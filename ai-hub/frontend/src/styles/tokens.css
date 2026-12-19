@@ -1,50 +1,56 @@
 :root {
-  --bg-base: #F6F7FB;
-  --bg-surface: #FFFFFF;
-  --bg-elevated: #FFFFFF;
-  --border-subtle: rgba(15, 16, 32, 0.08);
-  --border-strong: rgba(15, 16, 32, 0.16);
-  --text-primary: #0F1020;
-  --text-secondary: #55556B;
-  --text-muted: #767690;
+  --bg-base: #FDEEEA;
+  --bg-base-end: #FFF5F2;
+  --bg-surface: rgba(255, 255, 255, 0.88);
+  --bg-surface-solid: #FFFFFF;
+  --bg-elevated: rgba(255, 255, 255, 0.96);
+  --border-subtle: rgba(17, 17, 24, 0.08);
+  --border-strong: rgba(17, 17, 24, 0.16);
+  --text-primary: #111118;
+  --text-secondary: #5E5E6E;
+  --text-muted: #767588;
 
-  --brand-gradient: linear-gradient(135deg, #7C3AED 0%, #4F46E5 50%, #0891B2 100%);
-  --brand-solid: #6355F5;
+  --brand-gradient: linear-gradient(95deg, #7C3AED 0%, #D946EF 45%, #FB923C 100%);
+  --brand-gradient-animated: linear-gradient(100deg, #7C3AED, #D946EF, #F43F5E, #FB923C, #7C3AED);
+  --brand-solid: #8B5CF6;
 
   --color-success: #059669;
   --color-warning: #D97706;
-  --color-danger: #DC2626;
+  --color-danger: #EF4444;
 
   --accent-medical: #0D9488;
   --accent-medical-tint: rgba(13, 148, 136, 0.12);
-  --accent-regression: #D97706;
-  --accent-regression-tint: rgba(217, 119, 6, 0.12);
-  --accent-genai: #7C3AED;
-  --accent-genai-tint: rgba(124, 58, 237, 0.12);
+  --accent-regression: #EA580C;
+  --accent-regression-tint: rgba(234, 88, 12, 0.12);
+  --accent-genai: #8B5CF6;
+  --accent-genai-tint: rgba(139, 92, 246, 0.12);
   --accent-agentic: #0284C7;
   --accent-agentic-tint: rgba(2, 132, 199, 0.12);
 
-  --shadow-soft: 0 1px 2px rgba(15, 16, 32, 0.04), 0 8px 24px rgba(15, 16, 32, 0.06);
-  --shadow-card: 0 2px 6px rgba(15, 16, 32, 0.04), 0 14px 32px rgba(15, 16, 32, 0.07);
-  --shadow-brand-glow: 0 8px 24px -4px rgba(99, 85, 245, 0.28);
+  --shadow-soft: 0 2px 6px rgba(17, 17, 24, 0.04), 0 12px 32px rgba(124, 58, 237, 0.06);
+  --shadow-card: 0 8px 24px rgba(17, 17, 24, 0.07), 0 24px 56px rgba(17, 17, 24, 0.08);
+  --shadow-brand-glow: 0 10px 28px -4px rgba(217, 70, 239, 0.34);
 
-  --chart-grid: rgba(15, 16, 32, 0.07);
+  --chart-grid: rgba(17, 17, 24, 0.07);
   --chart-axis: #6B6B80;
-  --scrollbar-thumb: rgba(15, 16, 32, 0.16);
+  --scrollbar-thumb: rgba(17, 17, 24, 0.16);
 }
 
 html.dark {
   --bg-base: #0A0B10;
+  --bg-base-end: #10111A;
   --bg-surface: #11131B;
+  --bg-surface-solid: #11131B;
   --bg-elevated: #171A24;
-  --border-subtle: rgba(255, 255, 255, 0.06);
-  --border-strong: rgba(255, 255, 255, 0.12);
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.14);
   --text-primary: #F4F4F8;
   --text-secondary: #A1A1B5;
-  --text-muted: #6B6B80;
+  --text-muted: #7C7C96;
 
-  --brand-gradient: linear-gradient(135deg, #8B5CF6 0%, #6366F1 50%, #22D3EE 100%);
-  --brand-solid: #7C6CF6;
+  --brand-gradient: linear-gradient(95deg, #8B5CF6 0%, #D946EF 50%, #FB923C 100%);
+  --brand-gradient-animated: linear-gradient(100deg, #8B5CF6, #D946EF, #F43F5E, #FB923C, #8B5CF6);
+  --brand-solid: #9B7CF8;
 
   --color-success: #34D399;
   --color-warning: #FBBF24;
@@ -52,18 +58,18 @@ html.dark {
 
   --accent-medical: #2DD4BF;
   --accent-medical-tint: rgba(45, 212, 191, 0.15);
-  --accent-regression: #F59E0B;
-  --accent-regression-tint: rgba(245, 158, 11, 0.15);
-  --accent-genai: #A78BFA;
-  --accent-genai-tint: rgba(167, 139, 250, 0.15);
+  --accent-regression: #FB923C;
+  --accent-regression-tint: rgba(251, 146, 60, 0.15);
+  --accent-genai: #C084FC;
+  --accent-genai-tint: rgba(192, 132, 252, 0.15);
   --accent-agentic: #38BDF8;
   --accent-agentic-tint: rgba(56, 189, 248, 0.15);
 
   --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.28);
   --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.36);
-  --shadow-brand-glow: 0 8px 28px -4px rgba(124, 108, 246, 0.38);
+  --shadow-brand-glow: 0 10px 28px -4px rgba(217, 70, 239, 0.38);
 
   --chart-grid: rgba(255, 255, 255, 0.05);
-  --chart-axis: #6B6B80;
+  --chart-axis: #86869E;
   --scrollbar-thumb: rgba(255, 255, 255, 0.12);
 }

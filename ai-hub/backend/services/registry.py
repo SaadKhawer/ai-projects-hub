@@ -15,16 +15,27 @@ def _missing_env(keys: list[str]) -> list[str]:
     return [k for k in keys if not get_env_value(k)]
 
 
+def _is_valid_binary(path: Path, min_bytes: int = 256) -> bool:
+    if not path.is_file() or path.stat().st_size < min_bytes:
+        return False
+    try:
+        with open(path, "rb") as f:
+            head = f.read(40)
+        return not head.startswith(b"version https://git-lfs.github.com")
+    except OSError:
+        return False
+
+
 def _chest_status() -> tuple[ProjectStatus, str, str | None, list[str], list[str]]:
     hub_path = Path(__file__).resolve().parents[2] / "chest-service" / "artifacts" / "Trained_Model.h5"
     repo_path = WORKSPACE_ROOT / "Medical" / "Chest-Disease-Detection" / "Artifacts" / "Model_Training" / "Trained_Model.h5"
-    if hub_path.exists() or repo_path.exists():
+    if _is_valid_binary(hub_path, 1_000_000) or _is_valid_binary(repo_path, 1_000_000):
         return ("ready", "Ready", None, [], [])
     return (
         "missing_model",
         "Model missing",
-        "Trained VGG16 model file is DVC tracked and absent from disk.",
-        ["Medical/Chest-Disease-Detection/Artifacts/Model_Training/Trained_Model.h5"],
+        "Trained VGG16 model is missing or is an unpulled Git LFS pointer. Run ai-hub/scripts/fix_models.ps1.",
+        ["ai-hub/chest-service/artifacts/Trained_Model.h5"],
         [],
     )
 
@@ -32,8 +43,8 @@ def _chest_status() -> tuple[ProjectStatus, str, str | None, list[str], list[str
 def _diabetes_status() -> tuple[ProjectStatus, str, str | None, list[str], list[str]]:
     hub_dir = Path(__file__).resolve().parents[2] / "ml-service" / "artifacts" / "diabetes"
     repo_dir = WORKSPACE_ROOT / "Medical" / "Diabetes-Disease-Prediction"
-    if ((hub_dir / "model.pkl").exists() and (hub_dir / "scaler.pkl").exists()) or (
-        (repo_dir / "model.pkl").exists() and (repo_dir / "scaler.pkl").exists()
+    if (_is_valid_binary(hub_dir / "model.pkl") and _is_valid_binary(hub_dir / "scaler.pkl")) or (
+        _is_valid_binary(repo_dir / "model.pkl") and _is_valid_binary(repo_dir / "scaler.pkl")
     ):
         return ("ready", "Ready", None, [], [])
     return (
@@ -48,14 +59,14 @@ def _diabetes_status() -> tuple[ProjectStatus, str, str | None, list[str], list[
 def _heart_status() -> tuple[ProjectStatus, str, str | None, list[str], list[str]]:
     hub_dir = Path(__file__).resolve().parents[2] / "ml-service" / "artifacts" / "heart"
     repo_dir = WORKSPACE_ROOT / "Medical" / "Heart-Disease-Prediction" / "Artifacts"
-    if ((hub_dir / "Model.pkl").exists() and (hub_dir / "Preprocessor.pkl").exists()) or (
-        (repo_dir / "Model.pkl").exists() and (repo_dir / "Preprocessor.pkl").exists()
+    if (_is_valid_binary(hub_dir / "Model.pkl") and _is_valid_binary(hub_dir / "Preprocessor.pkl")) or (
+        _is_valid_binary(repo_dir / "Model.pkl") and _is_valid_binary(repo_dir / "Preprocessor.pkl")
     ):
         return ("ready", "Ready", None, [], [])
     return (
         "missing_model",
         "Model missing",
-        "Preprocessor.pkl (StandardScaler) and Model.pkl are DVC tracked and absent.",
+        "Preprocessor.pkl (StandardScaler) and Model.pkl are missing or unpulled LFS pointers.",
         ["Medical/Heart-Disease-Prediction/Artifacts/Model.pkl", "Medical/Heart-Disease-Prediction/Artifacts/Preprocessor.pkl"],
         [],
     )
@@ -63,7 +74,7 @@ def _heart_status() -> tuple[ProjectStatus, str, str | None, list[str], list[str
 
 def _diamond_status() -> tuple[ProjectStatus, str, str | None, list[str], list[str]]:
     base = WORKSPACE_ROOT / "Regression" / "Diamond-Price-Prediction" / "Artifacts"
-    missing = _missing_files([base / "model.pkl", base / "preprocessor.pkl"])
+    missing = [str(p.relative_to(WORKSPACE_ROOT)).replace("\\", "/") for p in [base / "model.pkl", base / "preprocessor.pkl"] if not _is_valid_binary(p)]
     if missing:
         return ("missing_model", "Model missing", "Diamond model artifacts are missing.", missing, [])
     return ("ready", "Ready", None, [], [])
@@ -72,15 +83,15 @@ def _diamond_status() -> tuple[ProjectStatus, str, str | None, list[str], list[s
 def _flight_status() -> tuple[ProjectStatus, str, str | None, list[str], list[str]]:
     hub_dir = Path(__file__).resolve().parents[2] / "ml-service" / "artifacts" / "flight"
     repo_dir = WORKSPACE_ROOT / "Regression" / "Flight-Fare-Prediction" / "Artifacts"
-    if ((hub_dir / "Model.pkl").exists() and (hub_dir / "Preprocessor.pkl").exists()) or (
-        (repo_dir / "Model.pkl").exists() and (repo_dir / "Preprocessor.pkl").exists()
+    if (_is_valid_binary(hub_dir / "Model.pkl", 50_000) and _is_valid_binary(hub_dir / "Preprocessor.pkl")) or (
+        _is_valid_binary(repo_dir / "Model.pkl", 50_000) and _is_valid_binary(repo_dir / "Preprocessor.pkl")
     ):
         return ("ready", "Ready", None, [], [])
     return (
         "missing_model",
         "Model missing",
-        "RandomForestRegressor Model.pkl and Preprocessor.pkl are DVC tracked and absent from disk.",
-        ["Regression/Flight-Fare-Prediction/Artifacts/Model.pkl", "Regression/Flight-Fare-Prediction/Artifacts/Preprocessor.pkl"],
+        "Flight RandomForestRegressor Model.pkl is missing or an unpulled Git LFS pointer. Run ai-hub/scripts/fix_models.ps1.",
+        ["ai-hub/ml-service/artifacts/flight/Model.pkl"],
         [],
     )
 

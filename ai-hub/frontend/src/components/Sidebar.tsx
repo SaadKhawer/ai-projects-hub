@@ -78,7 +78,7 @@ export function Sidebar({
           <motion.span
             layoutId={isMobileDrawer ? 'mobile-sidebar-active' : 'sidebar-active-pill'}
             transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-            className="absolute inset-0 rounded-12 border border-[var(--border-strong)] bg-gradient-to-r from-[rgba(139,92,246,0.16)] via-[rgba(99,102,241,0.1)] to-transparent"
+            className="absolute inset-0 rounded-12 border border-[var(--border-strong)] bg-gradient-to-r from-[rgba(139,92,246,0.12)] via-[rgba(236,72,153,0.08)] to-transparent"
           />
         )}
         {isActive && (
@@ -108,7 +108,7 @@ export function Sidebar({
       initial={false}
       animate={{ width: isMobileDrawer ? 280 : isCompact ? 76 : 280 }}
       transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-      className="flex h-full flex-col border-r border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 backdrop-blur-xl"
+      className="flex h-full flex-col border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] backdrop-blur-xl"
     >
       {/* Logo & Collapse Header */}
       <div className={cn('flex items-center justify-between px-4 pt-5 pb-4', isCompact && 'flex-col gap-3 px-2')}>

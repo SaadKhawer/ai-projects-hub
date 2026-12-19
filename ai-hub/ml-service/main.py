@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 import pickle
+import traceback
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -30,6 +31,10 @@ def _error_response(status_code: int, error: str, message: str, details: dict[st
 
 def _load_pickle(path: Path) -> Any:
     with open(path, "rb") as f:
+        head = f.read(40)
+        if head.startswith(b"version https://git-lfs.github.com"):
+            raise FileNotFoundError(f"{path.name} is an unpulled Git LFS pointer. Run ai-hub/scripts/fix_models.ps1.")
+        f.seek(0)
         return pickle.load(f)
 
 
@@ -67,6 +72,16 @@ def _resolve_diabetes_paths() -> tuple[Path, Path]:
     return repo_dir / "scaler.pkl", repo_dir / "model.pkl"
 
 
+def _is_valid_binary(path: Path, min_bytes: int = 256) -> bool:
+    if not path.is_file() or path.stat().st_size < min_bytes:
+        return False
+    try:
+        with open(path, "rb") as f:
+            return not f.read(40).startswith(b"version https://git-lfs.github.com")
+    except OSError:
+        return False
+
+
 def _artifact_paths() -> dict[str, dict[str, Any]]:
     diamond_dir = WORKSPACE_ROOT / "Regression" / "Diamond-Price-Prediction"
     heart_pre, heart_mod = _resolve_heart_paths()
@@ -77,25 +92,25 @@ def _artifact_paths() -> dict[str, dict[str, Any]]:
 
     return {
         "diamond": {
-            "ready": (diamond_dir / "Artifacts" / "model.pkl").exists()
-            and (diamond_dir / "Artifacts" / "preprocessor.pkl").exists(),
+            "ready": _is_valid_binary(diamond_dir / "Artifacts" / "model.pkl")
+            and _is_valid_binary(diamond_dir / "Artifacts" / "preprocessor.pkl"),
             "missing": [],
         },
         "heart": {
-            "ready": heart_mod.exists() and heart_pre.exists(),
-            "missing": [] if (heart_mod.exists() and heart_pre.exists()) else ["Artifacts/Model.pkl", "Artifacts/Preprocessor.pkl"],
+            "ready": _is_valid_binary(heart_mod) and _is_valid_binary(heart_pre),
+            "missing": [] if (_is_valid_binary(heart_mod) and _is_valid_binary(heart_pre)) else ["Artifacts/Model.pkl", "Artifacts/Preprocessor.pkl"],
         },
         "flight": {
-            "ready": flight_mod.exists() and flight_pre.exists(),
-            "missing": [] if (flight_mod.exists() and flight_pre.exists()) else ["Artifacts/Model.pkl", "Artifacts/Preprocessor.pkl"],
+            "ready": _is_valid_binary(flight_mod, 50_000) and _is_valid_binary(flight_pre),
+            "missing": [] if (_is_valid_binary(flight_mod, 50_000) and _is_valid_binary(flight_pre)) else ["Artifacts/Model.pkl", "Artifacts/Preprocessor.pkl"],
         },
         "diabetes": {
-            "ready": diab_mod.exists() and diab_scl.exists(),
-            "missing": [] if (diab_mod.exists() and diab_scl.exists()) else ["model.pkl", "scaler.pkl"],
+            "ready": _is_valid_binary(diab_mod) and _is_valid_binary(diab_scl),
+            "missing": [] if (_is_valid_binary(diab_mod) and _is_valid_binary(diab_scl)) else ["model.pkl", "scaler.pkl"],
         },
         "chest": {
-            "ready": chest_hub.exists() or chest_repo.exists(),
-            "missing": [] if (chest_hub.exists() or chest_repo.exists()) else ["Artifacts/Model_Training/Trained_Model.h5"],
+            "ready": _is_valid_binary(chest_hub, 1_000_000) or _is_valid_binary(chest_repo, 1_000_000),
+            "missing": [] if (_is_valid_binary(chest_hub, 1_000_000) or _is_valid_binary(chest_repo, 1_000_000)) else ["Artifacts/Model_Training/Trained_Model.h5"],
         },
     }
 
@@ -236,8 +251,11 @@ def predict_flight(payload: dict[str, Any]) -> Any:
             "currency": "INR",
             "model_type": type(model).__name__,
         }
+    except FileNotFoundError as exc:
+        return _error_response(503, "MODEL_NOT_AVAILABLE", str(exc))
     except Exception as exc:
-        return _error_response(500, "INFERENCE_FAILED", "Flight fare prediction failed.", {"reason": str(exc)})
+        traceback.print_exc()
+        return _error_response(500, "INFERENCE_FAILED", f"Flight fare prediction failed: {exc}", {"reason": str(exc)})
 
 
 @app.post("/predict/diabetes")

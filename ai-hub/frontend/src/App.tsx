@@ -19,9 +19,9 @@ export function AppContent() {
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     try {
       const saved = localStorage.getItem('ai_hub_theme');
-      return saved ? saved === 'dark' : true;
+      return saved ? saved === 'dark' : false;
     } catch {
-      return true;
+      return false;
     }
   });
 

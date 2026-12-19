@@ -62,16 +62,21 @@ describe('AI Hub Redesigned UI Suite', () => {
 
     render(<App />);
 
-    expect(screen.getByText(/Your AI projects,/i)).toBeInTheDocument();
+    expect(screen.getByText(/AI analysis/i)).toBeInTheDocument();
     await waitFor(() => {
       expect(screen.getAllByText('Diamond Price Prediction').length).toBeGreaterThan(0);
     });
 
-    const toggle = screen.getByLabelText(/Switch to light mode/i);
+    const toggle = screen.getByLabelText(/Switch to dark mode/i);
     fireEvent.click(toggle);
-    expect(document.documentElement.classList.contains('dark')).toBe(false);
-    fireEvent.click(screen.getByLabelText(/Switch to dark mode/i));
     expect(document.documentElement.classList.contains('dark')).toBe(true);
+    fireEvent.click(screen.getByLabelText(/Switch to light mode/i));
+    expect(document.documentElement.classList.contains('dark')).toBe(false);
+
+    fireEvent.click(screen.getByRole('button', { name: /Explore Models/i }));
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { name: /Explore AI Models/i })).toBeInTheDocument();
+    });
   });
 
   it('shows offline banner when /api/health fails', async () => {

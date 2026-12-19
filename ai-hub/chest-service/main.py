@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import io
+import traceback
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -18,10 +19,20 @@ REPO_MODEL = WORKSPACE_ROOT / "Medical" / "Chest-Disease-Detection" / "Artifacts
 app = FastAPI(title="AI Hub - Chest Disease TensorFlow Service", version="1.0.0")
 
 
+def _is_valid_h5(path: Path) -> bool:
+    if not path.is_file() or path.stat().st_size < 1_000_000:
+        return False
+    try:
+        with open(path, "rb") as f:
+            return not f.read(40).startswith(b"version https://git-lfs.github.com")
+    except OSError:
+        return False
+
+
 def _model_path() -> Path | None:
-    if HUB_MODEL.exists():
+    if _is_valid_h5(HUB_MODEL):
         return HUB_MODEL
-    if REPO_MODEL.exists():
+    if _is_valid_h5(REPO_MODEL):
         return REPO_MODEL
     return None
 
@@ -69,7 +80,8 @@ async def predict(file: UploadFile = File(...)) -> Any:
             "disclaimer": "For educational purposes only, not a medical diagnosis.",
         }
     except Exception as exc:
+        traceback.print_exc()
         return JSONResponse(
             status_code=500,
-            content={"error": "INFERENCE_FAILED", "message": "Chest scan prediction failed.", "details": {"reason": str(exc)}},
+            content={"error": "INFERENCE_FAILED", "message": f"Chest scan prediction failed: {exc}", "details": {"reason": str(exc)}},
         )

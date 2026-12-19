@@ -26,7 +26,7 @@ export function Tabs<T extends string>({
     <div
       role="tablist"
       className={cn(
-        'inline-flex flex-wrap items-center gap-1 rounded-12 border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1',
+        'inline-flex flex-wrap items-center gap-1 rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1 shadow-soft backdrop-blur-xl',
         className,
       )}
     >
@@ -40,7 +40,7 @@ export function Tabs<T extends string>({
             aria-selected={active}
             onClick={() => onChange(item.value)}
             className={cn(
-              'relative rounded-8 px-3 py-1.5 text-[13px] font-medium transition-colors duration-200',
+              'relative rounded-12 px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-200',
               active ? 'text-[var(--text-primary)]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
             )}
           >
@@ -48,7 +48,7 @@ export function Tabs<T extends string>({
               <motion.span
                 layoutId={layoutId}
                 transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                className="absolute inset-0 rounded-8 border border-[var(--border-strong)] bg-[var(--bg-elevated)]"
+                className="absolute inset-0 rounded-12 border border-[var(--border-strong)] bg-[var(--bg-elevated)] shadow-sm"
               />
             )}
             <span className="relative z-10 inline-flex items-center gap-1.5">
